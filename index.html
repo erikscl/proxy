@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxy-demo</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+    input, button { padding: .6rem; font-size: 1rem; }
+    input { width: 70%; }
+    pre { background: #f5f5f5; padding: 1rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Proxy-demo</h1>
+  <p>Endast för test i egen miljö med tillstånd.</p>
+  <input id="url" placeholder="https://example.com" />
+  <button id="go">Hämta</button>
+  <pre id="out"></pre>
+
+  <script>
+    document.getElementById('go').onclick = async () => {
+      const target = document.getElementById('url').value.trim();
+      const out = document.getElementById('out');
+      out.textContent = 'Laddar...';
+
+      try {
+        const res = await fetch('/proxy?url=' + encodeURIComponent(target));
+        const data = await res.text();
+        out.textContent = data.slice(0, 4000); // visa bara första delen
+      } catch (e) {
+        out.textContent = 'Fel: ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>
